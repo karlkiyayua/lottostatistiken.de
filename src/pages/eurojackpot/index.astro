@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const title = 'Eurojackpot Statistiken – Häufigkeiten und Gewinnchancen';
 const description = 'Eurojackpot Auswertungen: häufigste Haupt- und Eurozahlen, Gewinnwahrscheinlichkeiten für alle 12 Gewinnklassen und Vergleich mit Lotto 6aus49.';
 const canonical = 'https://lottostatistiken.de/eurojackpot/';
+const ogImage = 'https://lottostatistiken.de/og/eurojackpot.png';
 
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',
@@ -22,7 +23,7 @@ const schemaJson = JSON.stringify({
 });
 ---
 
-<BaseLayout {title} {description} {canonical} {schemaJson}>
+<BaseLayout {title} {description} {canonical} {ogImage} {schemaJson}>
   <div class="hub-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Brotkrümelnavigation">

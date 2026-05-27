@@ -5,6 +5,7 @@ const year = new Date().getFullYear();
 const title = `Lotto Statistiken ${year} – 6aus49 & Eurojackpot Analysen`;
 const description = 'Lotto-Statistiken für 6aus49 und Eurojackpot: Häufigste Zahlen, Gewinnwahrscheinlichkeiten, Gewinnklassen und Erklärungen – kostenlos und ohne Werbung.';
 const canonical = 'https://lottostatistiken.de/';
+const ogImage = 'https://lottostatistiken.de/og/homepage.png';
 
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',
@@ -16,7 +17,7 @@ const schemaJson = JSON.stringify({
 });
 ---
 
-<BaseLayout {title} {description} {canonical} {schemaJson}>
+<BaseLayout {title} {description} {canonical} {ogImage} {schemaJson}>
   <main>
   <div class="hero">
     <div class="container">

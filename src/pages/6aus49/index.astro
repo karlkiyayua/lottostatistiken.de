@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const title = '6aus49 Statistiken – Häufigkeiten, Chancen und Gewinnklassen';
 const description = 'Alle Statistiken zu Lotto 6aus49: häufigste und seltenste Zahlen, Gewinnwahrscheinlichkeiten für alle 9 Klassen und Erklärungen zu Gewinnklassen und Spielsystemen.';
 const canonical = 'https://lottostatistiken.de/6aus49/';
+const ogImage = 'https://lottostatistiken.de/og/6aus49.png';
 
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',
@@ -22,7 +23,7 @@ const schemaJson = JSON.stringify({
 });
 ---
 
-<BaseLayout {title} {description} {canonical} {schemaJson}>
+<BaseLayout {title} {description} {canonical} {ogImage} {schemaJson}>
   <div class="hub-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
