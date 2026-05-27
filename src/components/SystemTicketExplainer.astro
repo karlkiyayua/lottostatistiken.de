@@ -1,0 +1,85 @@
+---
+// Static educational card: Normal vs. System ticket comparison.
+// Numbers from spielsysteme.md: C(8,6)=28, C(7,6)=7.
+// No payout advice, no gambling recommendation, no fake statistics.
+---
+
+<aside class="prob-card st-card" aria-label="Spielsysteme – Normalschein versus Systemschein">
+
+  <header class="prob-card-hd">
+    <span class="prob-card-tag">Spielsysteme</span>
+    <h3 class="prob-card-title">Normalschein vs. Systemschein</h3>
+  </header>
+
+  <!-- Side-by-side visual comparison -->
+  <div class="st-comparison">
+
+    <!-- Left: Normalschein — exactly 6 numbers, 1 combination -->
+    <div class="st-side">
+      <span class="st-side-label">Normalschein</span>
+      <div class="st-grid" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span class:list={['prob-ball', { 'prob-ball--on': i < 6 }]}></span>
+        ))}
+      </div>
+      <div class="st-side-meta">
+        <span class="st-count">6 Zahlen</span>
+        <span class="st-eq">= 1 Kombination</span>
+      </div>
+    </div>
+
+    <!-- Connector arrow -->
+    <div class="st-vs" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10 H17 M11 4 L17 10 L11 16"/>
+      </svg>
+    </div>
+
+    <!-- Right: Systemschein 8 — 8 numbers, 28 combinations (from page: C(8,6)=28) -->
+    <div class="st-side">
+      <span class="st-side-label">Systemschein&thinsp;8</span>
+      <div class="st-grid" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span class:list={['prob-ball', { 'prob-ball--on': i < 8 }]}></span>
+        ))}
+      </div>
+      <div class="st-side-meta">
+        <span class="st-count">8 Zahlen</span>
+        <span class="st-eq">= C(8,&thinsp;6) = 28 Kombinationen</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Three-step logical chain -->
+  <div class="st-chain" aria-label="Logikkette: mehr Zahlen bedeutet mehr Kombinationen und höhere Kosten">
+    <span class="st-chain-item">mehr Zahlen</span>
+    <span class="st-chain-sep" aria-hidden="true">→</span>
+    <span class="st-chain-item">mehr Kombinationen</span>
+    <span class="st-chain-sep" aria-hidden="true">→</span>
+    <span class="st-chain-item">proportional höhere Kosten</span>
+  </div>
+
+  <!-- General formula C(n, 6) — reuses existing prob-formula-wrap CSS -->
+  <div class="prob-formula-wrap">
+    <div
+      class="prob-formula"
+      role="math"
+      aria-label="C(n,6) gleich n Fakultät geteilt durch 6 Fakultät mal n minus 6 Fakultät, wobei n die Anzahl der gewählten Zahlen ist"
+    >
+      <span class="prob-f-term">C(n,&thinsp;6)</span>
+      <span class="prob-f-eq" aria-hidden="true">=</span>
+      <span class="prob-f-frac" aria-hidden="true">
+        <span class="prob-f-num">n!</span>
+        <span class="prob-f-bar"></span>
+        <span class="prob-f-den">6! &times; (n&minus;6)!</span>
+      </span>
+    </div>
+    <p class="st-formula-note">n = Anzahl der gewählten Zahlen&ensp;(n &gt; 6)</p>
+  </div>
+
+  <p class="prob-card-note">
+    Die Gewinnwahrscheinlichkeit pro einzelner Kombination bleibt bei Systemscheinen unverändert – sie beträgt für jeden Sechser 1&thinsp;:&thinsp;13.983.816. Kosten und Kombinationsanzahl skalieren proportional. Systemscheine sind kein Weg, die mathematische Grundwahrscheinlichkeit zu verbessern.
+  </p>
+
+</aside>

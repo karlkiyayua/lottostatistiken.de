@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Eurojackpot Statistiken – Häufigkeiten und Gewinnchancen';
+const description = 'Eurojackpot Auswertungen: häufigste Haupt- und Eurozahlen, Gewinnwahrscheinlichkeiten für alle 12 Gewinnklassen und Vergleich mit Lotto 6aus49.';
+const canonical = 'https://lottostatistiken.de/eurojackpot/';
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'de-DE',
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://lottostatistiken.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Eurojackpot', item: canonical },
+    ],
+  },
+});
+---
+
+<BaseLayout {title} {description} {canonical} {schemaJson}>
+  <div class="hub-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="/">Startseite</a></li>
+          <li><span aria-current="page">Eurojackpot</span></li>
+        </ol>
+      </nav>
+
+      <main>
+        <div class="hub-intro">
+          <h1>Eurojackpot – Statistiken und Analysen</h1>
+          <p>
+            Auswertungen zum europäischen Eurojackpot: Häufigkeitsanalysen für Haupt- und
+            Eurozahlen sowie die mathematisch berechneten Gewinnwahrscheinlichkeiten für
+            alle 12 Gewinnklassen.
+          </p>
+          <p>
+            Der Eurojackpot wird zweimal wöchentlich gezogen. Wie beim 6aus49 gilt:
+            jede Ziehung ist unabhängig, und historische Häufigkeiten erlauben keine
+            Vorhersagen. Mehr dazu unter
+            <a href="/erklaerungen/wie-funktioniert-lotto/">Wie funktioniert Lotto?</a>
+          </p>
+        </div>
+
+        <section aria-labelledby="ej-statistiken-heading">
+          <h2 id="ej-statistiken-heading" class="hub-section-heading">Statistiken</h2>
+          <div class="subpage-grid">
+            <a href="/eurojackpot/haeufigste-zahlen/" class="subpage-card">
+              <div class="subpage-card-title">Häufigste Zahlen</div>
+              <div class="subpage-card-excerpt">
+                Häufigkeitsauswertung für Haupt- (1–50) und Eurozahlen (1–12)
+                des Eurojackpot. <em>Daten ausstehend.</em>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="ej-chancen-heading" class="hub-section">
+          <h2 id="ej-chancen-heading" class="hub-section-heading">Chancen</h2>
+          <div class="subpage-grid">
+            <a href="/eurojackpot/wahrscheinlichkeit/" class="subpage-card">
+              <div class="subpage-card-title">Gewinnwahrscheinlichkeit</div>
+              <div class="subpage-card-excerpt">
+                Die mathematisch berechneten Gewinnchancen beim Eurojackpot
+                und Vergleich mit 6aus49.
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="ej-weiter-heading" class="hub-section">
+          <h2 id="ej-weiter-heading" class="hub-section-heading hub-section-heading--sm">Weitere Themen</h2>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2);">
+            <li><a href="/6aus49/">6aus49 Statistiken</a></li>
+            <li><a href="/erklaerungen/spielsysteme/">Spielsysteme erklärt</a></li>
+            <li><a href="/tools/zufallsgenerator/">Zufallszahlengenerator</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

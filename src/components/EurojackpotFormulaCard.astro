@@ -1,0 +1,117 @@
+---
+// Static infographic: Eurojackpot combinatorics — verified mathematical values only.
+// C(50,5) = 2.118.760  |  C(12,2) = 66  |  total = 139.838.160
+---
+
+<aside class="prob-card" aria-label="Eurojackpot Kombinationsformel – mathematische Übersicht">
+
+  <header class="prob-card-hd">
+    <span class="prob-card-tag">Kombinatorik</span>
+    <h3 class="prob-card-title">Zwei Zahlenräume – eine Formel</h3>
+  </header>
+
+  <!-- Three-row formula: Hauptzahlen, Eurozahlen, combined result -->
+  <div class="prob-formula-wrap">
+    <div class="prob-ej-stack">
+
+      <div
+        class="prob-formula"
+        role="math"
+        aria-label="C(50,5) gleich 50 Fakultät geteilt durch 5 Fakultät mal 45 Fakultät gleich 2.118.760"
+      >
+        <span class="prob-f-term">C(50,&thinsp;5)</span>
+        <span class="prob-f-eq" aria-hidden="true">=</span>
+        <span class="prob-f-frac" aria-hidden="true">
+          <span class="prob-f-num">50!</span>
+          <span class="prob-f-bar"></span>
+          <span class="prob-f-den">5! &times; 45!</span>
+        </span>
+        <span class="prob-f-eq" aria-hidden="true">=</span>
+        <strong class="prob-f-result">2.118.760</strong>
+      </div>
+
+      <div class="prob-ej-sep" aria-hidden="true"></div>
+
+      <div
+        class="prob-formula"
+        role="math"
+        aria-label="C(12,2) gleich 12 Fakultät geteilt durch 2 Fakultät mal 10 Fakultät gleich 66"
+      >
+        <span class="prob-f-term prob-f-term--ej">C(12,&thinsp;2)</span>
+        <span class="prob-f-eq" aria-hidden="true">=</span>
+        <span class="prob-f-frac" aria-hidden="true">
+          <span class="prob-f-num">12!</span>
+          <span class="prob-f-bar"></span>
+          <span class="prob-f-den">2! &times; 10!</span>
+        </span>
+        <span class="prob-f-eq" aria-hidden="true">=</span>
+        <strong class="prob-f-result">66</strong>
+      </div>
+
+      <div class="prob-ej-sep" aria-hidden="true"></div>
+
+      <div
+        class="prob-formula prob-ej-total"
+        aria-label="2.118.760 mal 66 gleich 139.838.160 Gesamtkombinationen"
+      >
+        <span class="prob-f-combined">2.118.760 &times; 66</span>
+        <span class="prob-f-eq" aria-hidden="true">=</span>
+        <strong class="prob-f-result prob-f-result--lg">139.838.160</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats: Hauptzahlen × Eurozahlen = Gesamt -->
+  <div class="prob-stats">
+    <div class="prob-stat-block">
+      <span class="prob-stat-n">2.118.760</span>
+      <span class="prob-stat-l">Hauptzahlen-<br>Kombinationen</span>
+    </div>
+    <div class="prob-stat-mult" aria-hidden="true">
+      <span class="prob-stat-mult-op">&times;&thinsp;66</span>
+      <span class="prob-stat-mult-note">Eurozahlen</span>
+    </div>
+    <div class="prob-stat-block prob-stat-block--hi">
+      <span class="prob-stat-n">139.838.160</span>
+      <span class="prob-stat-l">eindeutige<br>Spielkombinationen</span>
+    </div>
+  </div>
+
+  <!-- Two ball fields side by side -->
+  <div class="prob-ej-fields" aria-hidden="true">
+
+    <!-- Hauptzahlen: 50 balls in 10 columns, 5 chosen -->
+    <div class="prob-ej-field">
+      <span class="prob-ej-field-label">5 aus 50<br><em>Hauptzahlen</em></span>
+      <div class="prob-balls-grid prob-balls-grid--10">
+        {Array.from({ length: 50 }, (_, i) => (
+          <span class:list={['prob-ball', { 'prob-ball--on': i < 5 }]}></span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Eurozahlen: 12 balls in 6 columns, 2 chosen -->
+    <div class="prob-ej-field">
+      <span class="prob-ej-field-label">2 aus 12<br><em>Eurozahlen</em></span>
+      <div class="prob-balls-grid prob-balls-grid--6">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span class:list={['prob-ball', { 'prob-ball--ej': i < 2 }]}></span>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared legend -->
+  <div class="prob-balls-key prob-ej-key">
+    <span><span class="prob-key-dot prob-key-dot--on"></span>5 Hauptzahlen</span>
+    <span><span class="prob-key-dot prob-key-dot--ej"></span>2 Eurozahlen</span>
+    <span><span class="prob-key-dot prob-key-dot--off"></span>Übrige Zahlen</span>
+  </div>
+
+  <p class="prob-card-note">
+    Alle Werte mathematisch exakt (Kombinationsformel). Keine Schätzungen, keine historischen Daten.
+  </p>
+
+</aside>

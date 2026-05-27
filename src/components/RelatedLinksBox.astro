@@ -1,0 +1,23 @@
+---
+interface RelatedLink {
+  url: string;
+  label: string;
+}
+
+interface Props {
+  links: RelatedLink[];
+}
+
+const { links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <aside class="related-links">
+    <h3>Auch interessant</h3>
+    <ul>
+      {links.map(link => (
+        <li><a href={link.url}>{link.label}</a></li>
+      ))}
+    </ul>
+  </aside>
+)}

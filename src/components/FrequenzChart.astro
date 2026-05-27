@@ -1,0 +1,40 @@
+---
+// TODO_DATA_REQUIRED: This component renders a bar chart from verified frequency data.
+// When data is available:
+//   1. Compute top-10 entries by anzahl from the data prop
+//   2. Render as an SVG bar chart (800×400)
+//   3. Save identical SVG to public/charts/{gameType}-haeufigste.svg
+//   4. Reference it with <img src="..."> to satisfy pre-export Gate #9
+
+type FrequenzEintrag = {
+  anzahl: number;
+  prozent: number;
+  letzteZiehung: string;
+};
+
+interface Props {
+  data?: Record<string, FrequenzEintrag>;
+  gameType: '6aus49' | 'eurojackpot-haupt' | 'eurojackpot-euro';
+  title: string;
+}
+
+const { data, gameType, title } = Astro.props;
+const hasData = data !== undefined && Object.keys(data).length > 0;
+---
+
+{hasData ? (
+  <div class="freq-chart-wrapper">
+    {/* TODO_DATA_REQUIRED: Replace with real SVG chart + <img> reference */}
+    <div class="todo-placeholder" role="note">
+      <strong>TODO_DATA_REQUIRED</strong>
+      Diagramm-Implementierung ausstehend — Daten vorhanden aber Render-Logik noch nicht gebaut.
+    </div>
+  </div>
+) : (
+  <div class="todo-placeholder" role="note" aria-label="Diagramm ausstehend">
+    <strong>TODO_DATA_REQUIRED — {title}</strong>
+    Balkendiagramm der häufigsten Zahlen wird hier erscheinen, sobald Häufigkeitsdaten
+    aus einer verifizierten Quelle genehmigt wurden.<br />
+    Datei ablegen: <code>public/charts/{gameType}-haeufigste.svg</code>
+  </div>
+)}

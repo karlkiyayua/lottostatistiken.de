@@ -1,0 +1,40 @@
+---
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  faqs: FAQ[];
+  headingText?: string;
+}
+
+const { faqs, headingText = 'Häufig gestellte Fragen' } = Astro.props;
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+});
+---
+
+<section class="faq-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{headingText}</h2>
+  <dl class="faq-list">
+    {faqs.map(faq => (
+      <div class="faq-item">
+        <dt class="faq-question">{faq.question}</dt>
+        <dd class="faq-answer">{faq.answer}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<script type="application/ld+json" set:html={faqSchema} />

@@ -1,0 +1,82 @@
+---
+// TODO_DATA_REQUIRED: This component requires verified frequency data in
+// src/data/frequenzen_6aus49.json or frequenzen_eurojackpot.json before it can render.
+// See lottostatistiken.de-status.md § Data Sources for the source validation decision.
+
+type FrequenzEintrag = {
+  anzahl: number;
+  prozent: number;
+  letzteZiehung: string;
+};
+
+interface Props {
+  data?: Record<string, FrequenzEintrag>;
+  gameType: '6aus49' | 'eurojackpot-haupt' | 'eurojackpot-euro';
+  sortBy?: 'number' | 'frequency';
+}
+
+const { data, gameType, sortBy = 'frequency' } = Astro.props;
+const hasData = data && Object.keys(data).length > 0;
+
+const gameLabel: Record<string, string> = {
+  '6aus49': 'Lotto 6aus49 – Hauptzahlen (1–49)',
+  'eurojackpot-haupt': 'Eurojackpot – Hauptzahlen (1–50)',
+  'eurojackpot-euro': 'Eurojackpot – Eurozahlen (1–12)',
+};
+---
+
+{hasData ? (
+  <div class="freq-table-wrapper">
+    <p style="font-size: 0.8rem; color: var(--color-muted); margin-bottom: 0.5rem;">
+      {gameLabel[gameType]}
+    </p>
+    <table class="freq-table" aria-label={gameLabel[gameType]}>
+      <thead>
+        <tr>
+          <th data-sort="number" scope="col">Zahl</th>
+          <th data-sort="frequency" scope="col">Gezogen</th>
+          <th scope="col">Anteil</th>
+          <th scope="col">Zuletzt gezogen</th>
+        </tr>
+      </thead>
+      <tbody id={`freq-body-${gameType}`}>
+        {Object.entries(data).map(([num, entry]) => (
+          <tr>
+            <td class="number-cell">{num}</td>
+            <td>{entry.anzahl}</td>
+            <td>{entry.prozent.toFixed(1)} %</td>
+            <td>{entry.letzteZiehung}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <script>
+    // Client-side sort toggle — no framework, pure DOM
+    document.querySelectorAll<HTMLElement>('.freq-table th[data-sort]').forEach(th => {
+      let asc = false;
+      th.addEventListener('click', () => {
+        const table = th.closest('table');
+        if (!table) return;
+        const tbody = table.querySelector('tbody');
+        if (!tbody) return;
+        const col = th.dataset.sort === 'number' ? 0 : 1;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((a, b) => {
+          const aVal = parseFloat(a.cells[col].textContent ?? '0');
+          const bVal = parseFloat(b.cells[col].textContent ?? '0');
+          return asc ? aVal - bVal : bVal - aVal;
+        });
+        asc = !asc;
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  </script>
+) : (
+  <div class="todo-placeholder" role="note" aria-label="Daten ausstehend">
+    <strong>TODO_DATA_REQUIRED</strong>
+    Häufigkeitstabelle ({gameLabel[gameType]}) — Daten noch nicht verfügbar.<br />
+    Wird befüllt, sobald eine verifizierte Datenquelle genehmigt wurde.<br />
+    Siehe <code>lottostatistiken.de-status.md</code> § Datenquellen.
+  </div>
+)}

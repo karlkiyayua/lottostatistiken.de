@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../../components/DisclaimerNotice.astro';
+
+const year = new Date().getFullYear();
+const title = `Lotto Zufallsgenerator ${year} – 6aus49 und Eurojackpot`;
+const description = 'Zufällige Lottozahlen für 6aus49 und Eurojackpot generieren – mathematisch fair, ohne Versprechen, ohne Hokuspokus. Kostenlos, werbefrei, direkt im Browser.';
+const canonical = 'https://lottostatistiken.de/tools/zufallsgenerator/';
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Lotto Zufallszahlengenerator',
+  url: canonical,
+  description,
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'de-DE',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://lottostatistiken.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Zufallsgenerator', item: canonical },
+    ],
+  },
+});
+---
+
+<BaseLayout {title} {description} {canonical} {schemaJson}>
+  <div class="article-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="/">Startseite</a></li>
+          <li><span aria-current="page">Zufallsgenerator</span></li>
+        </ol>
+      </nav>
+
+      <main>
+        <div class="tool-section">
+          <h1 style="font-family: var(--font-heading); font-size: var(--size-3xl); font-weight: 700; margin-bottom: var(--space-4);">
+            Zufallszahlengenerator für Lotto
+          </h1>
+          <p style="color: var(--color-ink-light); margin-bottom: var(--space-8); max-width: 52ch;">
+            Zufällig generierte Zahlenkombinationen für 6aus49 und Eurojackpot.
+            Jede Kombination ist mathematisch gleichwertig – es gibt keine "besseren" Zahlen.
+          </p>
+
+          <div class="tool-card">
+            <h2>Zahlen generieren</h2>
+
+            <div class="tool-options" role="group" aria-labelledby="spiel-label">
+              <span id="spiel-label" style="font-weight: 600; font-size: var(--size-sm);">Spiel:</span>
+              <label>
+                <input type="radio" name="spiel" value="6aus49" checked />
+                Lotto 6aus49
+              </label>
+              <label>
+                <input type="radio" name="spiel" value="eurojackpot" />
+                Eurojackpot
+              </label>
+            </div>
+
+            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; margin-bottom: var(--space-4);">
+              <label style="font-size: var(--size-sm); font-weight: 500; display: flex; align-items: center; gap: var(--space-2);">
+                Anzahl Tipps:
+                <select id="anzahl" style="padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--size-sm); background: var(--color-bg);">
+                  <option value="1" selected>1</option>
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="btn-generate" id="generateBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+              Zahlen generieren
+            </button>
+
+            <div id="output" aria-live="polite" aria-label="Generierte Zahlen" style="margin-top: var(--space-6);"></div>
+          </div>
+
+          <section style="margin-top: var(--space-8); max-width: var(--prose-width);">
+            <h2 style="font-family: var(--font-heading); font-size: var(--size-xl); font-weight: 700; margin-bottom: var(--space-4);">Wie funktioniert dieser Generator?</h2>
+            <p style="color: var(--color-ink-light); margin-bottom: var(--space-4);">
+              Der Generator verwendet die <code>crypto.getRandomValues()</code>-Funktion des Browsers –
+              eine kryptographisch sichere Zufallsquelle. Das bedeutet: Die Zahlen werden nicht
+              durch den Server oder irgendein System vorbestimmt. Jede Kombination ist unabhängig
+              und statistisch gleichwertig.
+            </p>
+            <p style="color: var(--color-ink-light); margin-bottom: var(--space-4);">
+              Für <strong>6aus49</strong> werden 6 verschiedene Zahlen aus dem Bereich 1–49
+              zufällig gezogen und aufsteigend sortiert. Für <strong>Eurojackpot</strong> werden
+              zusätzlich 2 Eurozahlen aus dem Bereich 1–12 gezogen.
+            </p>
+            <p style="color: var(--color-muted); font-size: var(--size-sm);">
+              Zur Gewinnwahrscheinlichkeit: Alle generierten Kombinationen haben dieselbe Chance zu gewinnen
+              wie jede andere Kombination – nämlich 1 zu 13.983.816 für den Sechser (6aus49 ohne Superzahl).
+              Dieser Generator verbessert die Gewinnchancen nicht. Er ersetzt lediglich die manuelle Zahlenwahl
+              durch eine faire Zufallsauswahl.
+            </p>
+          </section>
+
+          <section style="margin-top: var(--space-6); max-width: var(--prose-width);">
+            <h2 style="font-family: var(--font-heading); font-size: var(--size-xl); font-weight: 700; margin-bottom: var(--space-4);">Weiterführende Seiten</h2>
+            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/6aus49/wahrscheinlichkeit/">Gewinnwahrscheinlichkeit 6aus49 – alle 9 Klassen berechnet</a></li>
+              <li><a href="/eurojackpot/wahrscheinlichkeit/">Gewinnwahrscheinlichkeit Eurojackpot</a></li>
+              <li><a href="/erklaerungen/tipps-mythen/">Lotto-Mythen im Faktencheck</a></li>
+            </ul>
+          </section>
+
+          <DisclaimerNotice />
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+(function () {
+  // Fisher-Yates shuffle using crypto.getRandomValues for unbiased draws
+  function secureRandInt(max: number): number {
+    const arr = new Uint32Array(1);
+    let result: number;
+    // Rejection sampling to avoid modulo bias
+    const limit = Math.floor(0xFFFFFFFF / max) * max;
+    do {
+      crypto.getRandomValues(arr);
+      result = arr[0]!;
+    } while (result >= limit);
+    return result % max;
+  }
+
+  function drawNumbers(pool: number, count: number): number[] {
+    const nums: number[] = Array.from({ length: pool }, (_, i) => i + 1);
+    for (let i = pool - 1; i > 0; i--) {
+      const j = secureRandInt(i + 1);
+      [nums[i], nums[j]] = [nums[j]!, nums[i]!];
+    }
+    return nums.slice(0, count).sort((a, b) => a - b);
+  }
+
+  function renderTipp(main: number[], euro?: number[]): string {
+    const mainBalls = main
+      .map(n => `<span class="number-ball">${n}</span>`)
+      .join('');
+    const euroBalls = euro
+      ? `<div style="display:flex;flex-direction:column;gap:var(--space-1);margin-left:var(--space-4)"><span class="output-label">Eurozahlen</span><div style="display:flex;gap:var(--space-2)">${euro.map(n => `<span class="number-ball euro">${n}</span>`).join('')}</div></div>`
+      : '';
+    const mainLabel = `<span class="output-label">${euro ? 'Hauptzahlen' : '6aus49'}</span>`;
+    return `
+      <div style="margin-bottom:var(--space-6)">
+        <div style="display:flex;align-items:flex-end;gap:var(--space-2)">
+          <div style="display:flex;flex-direction:column;gap:var(--space-1)">
+            ${mainLabel}
+            <div class="number-output" style="margin:0">${mainBalls}</div>
+          </div>
+          ${euroBalls}
+        </div>
+      </div>`;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  const output = document.getElementById('output');
+
+  btn?.addEventListener('click', () => {
+    const spiel = (document.querySelector('input[name="spiel"]:checked') as HTMLInputElement)?.value ?? '6aus49';
+    const anzahl = parseInt((document.getElementById('anzahl') as HTMLSelectElement)?.value ?? '1', 10);
+
+    if (!output) return;
+
+    let html = '';
+    for (let i = 0; i < anzahl; i++) {
+      if (anzahl > 1) {
+        html += `<p style="font-size:var(--size-xs);color:var(--color-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--space-1)">Tipp ${i + 1}</p>`;
+      }
+      if (spiel === 'eurojackpot') {
+        html += renderTipp(drawNumbers(50, 5), drawNumbers(12, 2));
+      } else {
+        html += renderTipp(drawNumbers(49, 6));
+      }
+    }
+    output.innerHTML = html;
+  });
+})();
+</script>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '6aus49 Statistiken – Häufigkeiten, Chancen und Gewinnklassen';
+const description = 'Alle Statistiken zu Lotto 6aus49: häufigste und seltenste Zahlen, Gewinnwahrscheinlichkeiten für alle 9 Klassen und Erklärungen zu Gewinnklassen und Spielsystemen.';
+const canonical = 'https://lottostatistiken.de/6aus49/';
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'de-DE',
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://lottostatistiken.de/' },
+      { '@type': 'ListItem', position: 2, name: '6aus49', item: canonical },
+    ],
+  },
+});
+---
+
+<BaseLayout {title} {description} {canonical} {schemaJson}>
+  <div class="hub-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="/">Startseite</a></li>
+          <li><span aria-current="page">6aus49</span></li>
+        </ol>
+      </nav>
+
+      <main>
+        <div class="hub-intro">
+          <h1>Lotto 6aus49 – Statistiken und Analysen</h1>
+          <p>
+            Diese Seite bündelt alle Auswertungen zum klassischen deutschen Lotto 6aus49: von
+            Häufigkeitsstatistiken über Gewinnwahrscheinlichkeiten bis zu den Spielregeln.
+            Alle Zahlen beruhen auf öffentlich bekannten Ziehungsergebnissen oder sind
+            mathematisch exakt berechnet.
+          </p>
+          <p>
+            Wichtig: Jede Lottoziehung ist ein unabhängiges Zufallsereignis. Häufigkeitsstatistiken
+            beschreiben die Vergangenheit – sie erlauben keine Vorhersage für zukünftige Ziehungen.
+            Mehr dazu unter <a href="/erklaerungen/wie-funktioniert-lotto/">Wie funktioniert Lotto?</a>
+          </p>
+        </div>
+
+        <section aria-labelledby="statistiken-heading">
+          <h2 id="statistiken-heading" class="hub-section-heading">Statistiken</h2>
+          <div class="subpage-grid">
+            <a href="/6aus49/haeufigste-zahlen/" class="subpage-card">
+              <div class="subpage-card-title">Häufigste Zahlen</div>
+              <div class="subpage-card-excerpt">
+                Welche Zahlen wurden am häufigsten gezogen? Vollständige Frequenzauswertung
+                mit Tabelle und Grafik. <em>Daten ausstehend.</em>
+              </div>
+            </a>
+            <a href="/6aus49/seltene-zahlen/" class="subpage-card">
+              <div class="subpage-card-title">Seltene Zahlen</div>
+              <div class="subpage-card-excerpt">
+                Die am seltensten gezogenen Lottozahlen und was das statistisch bedeutet.
+                <em>Daten ausstehend.</em>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="chancen-heading" class="hub-section">
+          <h2 id="chancen-heading" class="hub-section-heading">Chancen und Regeln</h2>
+          <div class="subpage-grid">
+            <a href="/6aus49/wahrscheinlichkeit/" class="subpage-card">
+              <div class="subpage-card-title">Gewinnwahrscheinlichkeit</div>
+              <div class="subpage-card-excerpt">
+                Die genaue Chance auf alle 9 Gewinnklassen – mathematisch berechnet
+                mit vollständiger Formel.
+              </div>
+            </a>
+            <a href="/6aus49/gewinnklassen/" class="subpage-card">
+              <div class="subpage-card-title">Gewinnklassen</div>
+              <div class="subpage-card-excerpt">
+                Alle 9 Gewinnklassen erklärt: was muss man treffen, wie werden
+                Gewinne berechnet?
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="weiter-heading" class="hub-section">
+          <h2 id="weiter-heading" class="hub-section-heading hub-section-heading--sm">Weitere Themen</h2>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2);">
+            <li><a href="/erklaerungen/spielsysteme/">Spielsysteme beim Lotto erklärt</a></li>
+            <li><a href="/erklaerungen/tipps-mythen/">Lotto-Mythen im Faktencheck</a></li>
+            <li><a href="/eurojackpot/">Eurojackpot Statistiken</a></li>
+            <li><a href="/tools/zufallsgenerator/">Zufallszahlengenerator</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

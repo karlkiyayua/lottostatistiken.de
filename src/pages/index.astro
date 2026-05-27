@@ -1,0 +1,412 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const year = new Date().getFullYear();
+const title = `Lotto Statistiken ${year} – 6aus49 & Eurojackpot Analysen`;
+const description = 'Lotto-Statistiken für 6aus49 und Eurojackpot: Häufigste Zahlen, Gewinnwahrscheinlichkeiten, Gewinnklassen und Erklärungen – kostenlos und ohne Werbung.';
+const canonical = 'https://lottostatistiken.de/';
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'lottostatistiken.de',
+  url: 'https://lottostatistiken.de/',
+  description,
+  inLanguage: 'de-DE',
+});
+---
+
+<BaseLayout {title} {description} {canonical} {schemaJson}>
+  <main>
+  <div class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">Kostenlos · Werbefrei · Quellenbasiert</span>
+          <h1>Lotto-Statistiken.<br>Sachlich. Klar. Kostenlos.</h1>
+          <p>
+            Häufigkeitsauswertungen, Wahrscheinlichkeitsrechnung und Erklärungen
+            zu 6aus49 und Eurojackpot – ohne Werbung, ohne Affiliate-Links.
+          </p>
+          <div class="hero-cta-group">
+            <a href="/6aus49/" class="btn-hero-primary">6aus49 entdecken</a>
+            <a href="/eurojackpot/" class="btn-hero-secondary">Eurojackpot →</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Composed lottery ball group — single SVG, atmospheric integration -->
+          <svg class="hero-balls-svg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- DOF blur for rear balls -->
+              <filter id="dof-blur" x="-14%" y="-14%" width="128%" height="128%">
+                <feGaussianBlur stdDeviation="0.9"/>
+              </filter>
+
+              <!-- ── Ball 49 CRIMSON ── -->
+              <radialGradient id="b49-sphere" cx="152" cy="138" r="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="#F0A8B2"/>
+                <stop offset="12%"  stop-color="#D83050"/>
+                <stop offset="32%"  stop-color="#A8102C"/>
+                <stop offset="58%"  stop-color="#680818"/>
+                <stop offset="82%"  stop-color="#380410"/>
+                <stop offset="100%" stop-color="#1A0206"/>
+              </radialGradient>
+              <!-- AO ring (softened slightly) -->
+              <radialGradient id="b49-ao" cx="200" cy="195" r="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(0,0,0,0)"/>
+                <stop offset="78%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="93%"  stop-color="rgba(0,0,0,0.13)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.05)"/>
+              </radialGradient>
+              <radialGradient id="b49-rim" cx="272" cy="265" r="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,155,168,0.30)"/>
+                <stop offset="100%" stop-color="rgba(255,155,168,0)"/>
+              </radialGradient>
+              <radialGradient id="b49-spec" cx="162" cy="142" r="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.88)"/>
+                <stop offset="35%"  stop-color="rgba(255,255,255,0.22)"/>
+                <stop offset="70%"  stop-color="rgba(255,255,255,0.06)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <!-- Micro secondary (reduced opacity) -->
+              <radialGradient id="b49-spec2" cx="180" cy="160" r="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.18)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <!-- Panel depth: subtle shadow at inset rim -->
+              <radialGradient id="b49-panel-shade" cx="207" cy="201" r="43" gradientUnits="userSpaceOnUse">
+                <stop offset="55%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="90%"  stop-color="rgba(0,0,0,0.07)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.03)"/>
+              </radialGradient>
+
+              <!-- ── Ball 6 BLUE ── -->
+              <radialGradient id="b6-sphere" cx="256" cy="68" r="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="#AACEFF"/>
+                <stop offset="16%"  stop-color="#3672EE"/>
+                <stop offset="38%"  stop-color="#1A46BE"/>
+                <stop offset="55%"  stop-color="#122A82"/>
+                <stop offset="74%"  stop-color="#0B1E62"/>
+                <stop offset="100%" stop-color="#040A1E"/>
+              </radialGradient>
+              <radialGradient id="b6-ao" cx="283" cy="100" r="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(0,0,0,0)"/>
+                <stop offset="78%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="93%"  stop-color="rgba(0,0,0,0.14)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.05)"/>
+              </radialGradient>
+              <radialGradient id="b6-rim" cx="330" cy="146" r="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(130,190,255,0.26)"/>
+                <stop offset="100%" stop-color="rgba(130,190,255,0)"/>
+              </radialGradient>
+              <radialGradient id="b6-spec" cx="261" cy="72" r="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.84)"/>
+                <stop offset="60%"  stop-color="rgba(255,255,255,0.10)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <!-- Micro secondary (reduced opacity) -->
+              <radialGradient id="b6-spec2" cx="273" cy="86" r="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.15)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <radialGradient id="b6-cshadow" cx="260" cy="128" r="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(0,0,0,0.36)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+              </radialGradient>
+              <!-- Warm light bounce from ball 49 onto ball 6's lower face -->
+              <radialGradient id="b6-bounce" cx="251" cy="135" r="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(168,24,48,0.07)"/>
+                <stop offset="100%" stop-color="rgba(168,24,48,0)"/>
+              </radialGradient>
+              <radialGradient id="b6-panel-shade" cx="288" cy="104" r="27" gradientUnits="userSpaceOnUse">
+                <stop offset="55%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="92%"  stop-color="rgba(0,0,0,0.06)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.02)"/>
+              </radialGradient>
+
+              <!-- ── Ball 11 AMBER ── -->
+              <radialGradient id="b11-sphere" cx="113" cy="274" r="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="#FEE688"/>
+                <stop offset="18%"  stop-color="#F5A020"/>
+                <stop offset="32%"  stop-color="#E07818"/>
+                <stop offset="50%"  stop-color="#C26012"/>
+                <stop offset="74%"  stop-color="#6A2E08"/>
+                <stop offset="100%" stop-color="#1E0C03"/>
+              </radialGradient>
+              <radialGradient id="b11-ao" cx="128" cy="290" r="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(0,0,0,0)"/>
+                <stop offset="78%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="93%"  stop-color="rgba(0,0,0,0.13)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.04)"/>
+              </radialGradient>
+              <radialGradient id="b11-rim" cx="158" cy="322" r="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,210,90,0.24)"/>
+                <stop offset="100%" stop-color="rgba(255,210,90,0)"/>
+              </radialGradient>
+              <radialGradient id="b11-spec" cx="117" cy="277" r="19" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.80)"/>
+                <stop offset="60%"  stop-color="rgba(255,255,255,0.10)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <!-- Micro secondary (reduced opacity) -->
+              <radialGradient id="b11-spec2" cx="124" cy="284" r="11" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.14)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+              <radialGradient id="b11-cshadow" cx="148" cy="267" r="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(0,0,0,0.34)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+              </radialGradient>
+              <!-- Warm light bounce from ball 49 onto ball 11's upper face -->
+              <radialGradient id="b11-bounce" cx="155" cy="263" r="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"   stop-color="rgba(168,24,48,0.08)"/>
+                <stop offset="100%" stop-color="rgba(168,24,48,0)"/>
+              </radialGradient>
+              <radialGradient id="b11-panel-shade" cx="132" cy="293" r="19" gradientUnits="userSpaceOnUse">
+                <stop offset="55%"  stop-color="rgba(0,0,0,0)"/>
+                <stop offset="92%"  stop-color="rgba(0,0,0,0.05)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.02)"/>
+              </radialGradient>
+
+              <!-- Cluster atmosphere -->
+              <radialGradient id="cluster-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%"   stop-color="rgba(140,70,100,0.08)"/>
+                <stop offset="55%"  stop-color="rgba(50,60,180,0.05)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Atmosphere halo -->
+            <ellipse cx="212" cy="192" rx="200" ry="178" fill="url(#cluster-glow)"/>
+            <!-- Environmental diffusion — faint ground atmosphere at base of cluster -->
+            <ellipse cx="200" cy="368" rx="165" ry="42" fill="rgba(8,10,28,0.10)"/>
+
+            <!-- Ball 11 — AMBER, back-left, DOF blurred -->
+            <g filter="url(#dof-blur)" opacity="0.80">
+              <circle cx="128" cy="290" r="40" fill="url(#b11-sphere)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-ao)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-rim)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-cshadow)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-bounce)"/>
+              <circle cx="128" cy="290" r="21"   fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/>
+              <circle cx="128" cy="290" r="17.5" fill="#FEFEFE"/>
+              <circle cx="128" cy="290" r="17.5" fill="url(#b11-panel-shade)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-spec)"/>
+              <circle cx="128" cy="290" r="40" fill="url(#b11-spec2)"/>
+              <!-- Limb darkening — softens mathematical sphere edge -->
+              <circle cx="128" cy="290" r="40" fill="none" stroke="rgba(6,10,28,0.14)" stroke-width="1.8"/>
+              <text x="128" y="290" text-anchor="middle" dominant-baseline="central"
+                    fill="#1E0E04" font-size="11" font-weight="700"
+                    font-family="'Libre Baskerville', Georgia, serif" letter-spacing="-0.5">11</text>
+            </g>
+
+            <!-- Ball 6 — BLUE, back-right, DOF blurred -->
+            <g filter="url(#dof-blur)" opacity="0.91">
+              <circle cx="283" cy="100" r="58" fill="url(#b6-sphere)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-ao)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-rim)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-cshadow)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-bounce)"/>
+              <circle cx="283" cy="100" r="30"  fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+              <circle cx="283" cy="100" r="25"  fill="#FEFEFE"/>
+              <circle cx="283" cy="100" r="25"  fill="url(#b6-panel-shade)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-spec)"/>
+              <circle cx="283" cy="100" r="58" fill="url(#b6-spec2)"/>
+              <!-- Limb darkening -->
+              <circle cx="283" cy="100" r="58" fill="none" stroke="rgba(6,10,28,0.17)" stroke-width="2"/>
+              <text x="283" y="100" text-anchor="middle" dominant-baseline="central"
+                    fill="#061030" font-size="17" font-weight="700"
+                    font-family="'Libre Baskerville', Georgia, serif">6</text>
+            </g>
+
+            <!-- Ball 49 — CRIMSON, front, full detail -->
+            <g>
+              <circle cx="200" cy="195" r="90" fill="url(#b49-sphere)"/>
+              <circle cx="200" cy="195" r="90" fill="url(#b49-ao)"/>
+              <circle cx="200" cy="195" r="90" fill="url(#b49-rim)"/>
+              <circle cx="200" cy="195" r="47"  fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.8"/>
+              <circle cx="200" cy="195" r="41"  fill="#FEFEFE"/>
+              <circle cx="200" cy="195" r="41"  fill="url(#b49-panel-shade)"/>
+              <circle cx="200" cy="195" r="90" fill="url(#b49-spec)"/>
+              <circle cx="200" cy="195" r="90" fill="url(#b49-spec2)"/>
+              <!-- Limb darkening -->
+              <circle cx="200" cy="195" r="90" fill="none" stroke="rgba(6,10,28,0.20)" stroke-width="2.5"/>
+              <text x="200" y="195" text-anchor="middle" dominant-baseline="central"
+                    fill="#4A0010" font-size="28" font-weight="700"
+                    font-family="'Libre Baskerville', Georgia, serif" letter-spacing="-1">49</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="container">
+      <ul class="trust-list">
+        <li class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7.5" stroke="#4F46E5" stroke-width="1"/>
+            <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Keine Werbung
+        </li>
+        <li class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7.5" stroke="#4F46E5" stroke-width="1"/>
+            <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Quellenbasiert
+        </li>
+        <li class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7.5" stroke="#4F46E5" stroke-width="1"/>
+            <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Mathematisch korrekt
+        </li>
+        <li class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7.5" stroke="#4F46E5" stroke-width="1"/>
+            <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Unabhängig
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <section aria-labelledby="themen-heading" class="home-section">
+      <h2 id="themen-heading" class="home-section-heading">Themen</h2>
+      <div class="topic-grid">
+        <a href="/6aus49/" class="topic-card">
+          <span class="topic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="12" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="9" y="7" width="4" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="16" y="2" width="4" height="18" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="topic-card-title">6aus49 Statistiken</span>
+          <span class="topic-card-excerpt">
+            Häufigste und seltenste Zahlen, Gewinnwahrscheinlichkeiten und Gewinnklassen
+            für das klassische Lotto 6aus49.
+          </span>
+          <span class="topic-card-link">Zur Übersicht →</span>
+        </a>
+
+        <a href="/eurojackpot/" class="topic-card">
+          <span class="topic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <ellipse cx="11" cy="11" rx="4.5" ry="9" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="2" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="topic-card-title">Eurojackpot Statistiken</span>
+          <span class="topic-card-excerpt">
+            Häufigkeitsauswertungen für Haupt- und Eurozahlen sowie
+            Gewinnwahrscheinlichkeiten beim Eurojackpot.
+          </span>
+          <span class="topic-card-link">Zur Übersicht →</span>
+        </a>
+
+        <a href="/tools/zufallsgenerator/" class="topic-card">
+          <span class="topic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M14 3h5v5M8 3H3v5M3 14v5h5M19 14v5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="topic-card-title">Zufallszahlengenerator</span>
+          <span class="topic-card-excerpt">
+            Zufällig generierte Zahlenreihen für 6aus49 oder Eurojackpot –
+            rein mathematisch, kein Aberglaube.
+          </span>
+          <span class="topic-card-link">Zum Generator →</span>
+        </a>
+
+        <a href="/erklaerungen/wie-funktioniert-lotto/" class="topic-card">
+          <span class="topic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11 7.5c-1.657 0-3 1.12-3 2.5 0 1.105.896 1.955 2.25 2.35V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="11" cy="16.5" r="0.75" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="topic-card-title">Wie funktioniert Lotto?</span>
+          <span class="topic-card-excerpt">
+            Verständliche Erklärung des Spielprinzips, der Ziehungsregeln und
+            warum keine Zahl „fälliger" ist als eine andere.
+          </span>
+          <span class="topic-card-link">Zur Erklärung →</span>
+        </a>
+
+        <a href="/erklaerungen/tipps-mythen/" class="topic-card">
+          <span class="topic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 2a6 6 0 0 1 6 6c0 2.5-1.5 4.5-3.5 5.5V15H8.5v-1.5C6.5 12.5 5 10.5 5 8a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="8.5" y="17" width="5" height="1.5" rx="0.75" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="11" y1="15" x2="11" y2="17" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="topic-card-title">Lotto-Mythen auf dem Prüfstand</span>
+          <span class="topic-card-excerpt">
+            Glückszahlen, Systeme, heiße und kalte Zahlen – was stimmt davon
+            wirklich aus Sicht der Stochastik?
+          </span>
+          <span class="topic-card-link">Zu den Mythen →</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-heading" class="home-section why-section">
+      <h2 id="why-heading" class="home-section-heading">Warum lottostatistiken.de?</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-item-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="why-item-title">Keine Werbung</strong>
+            <p class="why-item-desc">Kein Banner, kein Affiliate-Link, kein Tipp-Empfehlungsgeschäft. Nur Daten.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-item-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="7" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="7" y1="10.5" x2="13" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="7" y1="14" x2="10" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="why-item-title">Quellenbasiert</strong>
+            <p class="why-item-desc">Alle Häufigkeitsdaten beruhen auf öffentlich bekannten Ziehungsergebnissen.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-item-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2l2.09 4.26L17 7.27l-3.5 3.41.83 4.83L10 13.27l-4.33 2.24.83-4.83L3 7.27l4.91-.71L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="why-item-title">Mathematisch korrekt</strong>
+            <p class="why-item-desc">Wahrscheinlichkeiten werden exakt nach Kombinatorik berechnet, nicht geschätzt.</p>
+          </div>
+        </div>
+      </div>
+      <p class="why-footnote">
+        Jede Lottoziehung ist unabhängig – Häufigkeitsstatistiken beschreiben die Vergangenheit,
+        keine Zukunft. <a href="/erklaerungen/wie-funktioniert-lotto/">Mehr erfahren →</a>
+      </p>
+    </section>
+  </div>
+  </main>
+</BaseLayout>

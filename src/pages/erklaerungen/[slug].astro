@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import DrawProcessDiagram from '../../components/DrawProcessDiagram.astro';
+import SystemTicketExplainer from '../../components/SystemTicketExplainer.astro';
+import MythFactCards from '../../components/MythFactCards.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('blog', (entry) =>
+    entry.id.startsWith('erklaerungen/')
+  );
+  return pages.map(entry => {
+    const slug = entry.id.replace('erklaerungen/', '').replace('.md', '');
+    return { params: { slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const slug = Astro.params.slug;
+
+const resolvedTitle = data.title.replace('{year}', String(new Date().getFullYear()));
+const canonical = `https://lottostatistiken.de/erklaerungen/${slug}/`;
+
+const articleSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.h1,
+  description: data.description,
+  url: canonical,
+  datePublished: data.publishDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.publishDate).toISOString(),
+  author: { '@type': 'Organization', name: 'lottostatistiken.de' },
+  publisher: { '@type': 'Organization', name: 'lottostatistiken.de', url: 'https://lottostatistiken.de' },
+  inLanguage: 'de-DE',
+});
+---
+
+<ArticleLayout
+  title={resolvedTitle}
+  description={data.description}
+  {canonical}
+  h1={data.h1}
+  breadcrumbItems={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Erklärungen', href: '/erklaerungen/wie-funktioniert-lotto/' },
+    { label: data.h1, href: '#' },
+  ]}
+  relatedLinks={data.relatedLinks}
+  schemaJson={articleSchema}
+  showDisclaimer={data.cluster === 'erklaerungen' && data.pageType !== 'supporting' ? false : true}
+>
+  <Content />
+
+  {slug === 'wie-funktioniert-lotto' && (
+    <DrawProcessDiagram slot="data" />
+  )}
+
+  {slug === 'spielsysteme' && (
+    <SystemTicketExplainer slot="data" />
+  )}
+
+  {slug === 'tipps-mythen' && (
+    <MythFactCards slot="data" />
+  )}
+
+  {data.faqs && data.faqs.length > 0 && (
+    <FAQSection slot="faq" faqs={data.faqs} />
+  )}
+</ArticleLayout>

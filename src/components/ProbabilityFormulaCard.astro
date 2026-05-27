@@ -1,0 +1,65 @@
+---
+// Static infographic: 6aus49 combinatorics.
+// All values are mathematically exact — no historical data, no estimates.
+---
+
+<aside class="prob-card" aria-label="Kombinationsformel 6aus49 – mathematische Übersicht">
+
+  <header class="prob-card-hd">
+    <span class="prob-card-tag">Kombinatorik</span>
+    <h3 class="prob-card-title">Die Formel hinter den Chancen</h3>
+  </header>
+
+  <!-- Binomial coefficient rendered as a typographic fraction -->
+  <div class="prob-formula-wrap">
+    <div
+      class="prob-formula"
+      role="math"
+      aria-label="C(49,6) gleich 49 Fakultät geteilt durch 6 Fakultät mal 43 Fakultät gleich 13.983.816"
+    >
+      <span class="prob-f-term">C(49,&thinsp;6)</span>
+      <span class="prob-f-eq" aria-hidden="true">=</span>
+      <span class="prob-f-frac" aria-hidden="true">
+        <span class="prob-f-num">49!</span>
+        <span class="prob-f-bar"></span>
+        <span class="prob-f-den">6! &times; 43!</span>
+      </span>
+      <span class="prob-f-eq" aria-hidden="true">=</span>
+      <strong class="prob-f-result">13.983.816</strong>
+    </div>
+  </div>
+
+  <!-- Key numbers: combinations without vs. with Superzahl -->
+  <div class="prob-stats">
+    <div class="prob-stat-block">
+      <span class="prob-stat-n">13.983.816</span>
+      <span class="prob-stat-l">Kombinationen<br>ohne Superzahl</span>
+    </div>
+    <div class="prob-stat-mult" aria-hidden="true">
+      <span class="prob-stat-mult-op">&times;&thinsp;10</span>
+      <span class="prob-stat-mult-note">Superzahl (0–9)</span>
+    </div>
+    <div class="prob-stat-block prob-stat-block--hi">
+      <span class="prob-stat-n">139.838.160</span>
+      <span class="prob-stat-l">eindeutige<br>Spielkombinationen</span>
+    </div>
+  </div>
+
+  <!-- Visual: 49 balls in a 7×7 grid, first 6 highlighted as "chosen" -->
+  <div class="prob-balls-wrap" aria-hidden="true">
+    <div class="prob-balls-grid">
+      {Array.from({ length: 49 }, (_, i) => (
+        <span class:list={['prob-ball', { 'prob-ball--on': i < 6 }]}></span>
+      ))}
+    </div>
+    <div class="prob-balls-key">
+      <span><span class="prob-key-dot prob-key-dot--on"></span>6 gezogene Zahlen</span>
+      <span><span class="prob-key-dot prob-key-dot--off"></span>43 übrige Zahlen</span>
+    </div>
+  </div>
+
+  <p class="prob-card-note">
+    Alle Werte mathematisch exakt (Kombinationsformel). Keine Schätzungen, keine historischen Daten.
+  </p>
+
+</aside>

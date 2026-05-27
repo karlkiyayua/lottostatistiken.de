@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import FrequenzTabelle from '../../components/FrequenzTabelle.astro';
+import FrequenzChart from '../../components/FrequenzChart.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import EurojackpotFormulaCard from '../../components/EurojackpotFormulaCard.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('blog', (entry) =>
+    entry.id.startsWith('eurojackpot/') && !entry.id.endsWith('hub.md')
+  );
+  return pages.map(entry => {
+    const slug = entry.id.replace('eurojackpot/', '').replace('.md', '');
+    return { params: { slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const slug = Astro.params.slug;
+
+const resolvedTitle = data.title.replace('{year}', String(new Date().getFullYear()));
+const canonical = `https://lottostatistiken.de/eurojackpot/${slug}/`;
+
+const articleSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.h1,
+  description: data.description,
+  url: canonical,
+  datePublished: data.publishDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.publishDate).toISOString(),
+  author: { '@type': 'Organization', name: 'lottostatistiken.de' },
+  publisher: { '@type': 'Organization', name: 'lottostatistiken.de', url: 'https://lottostatistiken.de' },
+  inLanguage: 'de-DE',
+});
+---
+
+<ArticleLayout
+  title={resolvedTitle}
+  description={data.description}
+  {canonical}
+  h1={data.h1}
+  breadcrumbItems={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Eurojackpot', href: '/eurojackpot/' },
+    { label: data.h1, href: '#' },
+  ]}
+  relatedLinks={data.relatedLinks}
+  schemaJson={articleSchema}
+>
+  <Content />
+
+  {slug === 'wahrscheinlichkeit' && (
+    <EurojackpotFormulaCard slot="data" />
+  )}
+
+  {data.useFrequenzData === 'eurojackpot' && (
+    <div slot="data">
+      <FrequenzChart gameType="eurojackpot-haupt" title="Häufigste Hauptzahlen – Eurojackpot" />
+      <FrequenzTabelle gameType="eurojackpot-haupt" />
+      <FrequenzChart gameType="eurojackpot-euro" title="Häufigste Eurozahlen – Eurojackpot" />
+      <FrequenzTabelle gameType="eurojackpot-euro" />
+    </div>
+  )}
+
+  {data.faqs && data.faqs.length > 0 && (
+    <FAQSection slot="faq" faqs={data.faqs} />
+  )}
+</ArticleLayout>

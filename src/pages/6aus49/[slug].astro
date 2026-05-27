@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import FrequenzTabelle from '../../components/FrequenzTabelle.astro';
+import FrequenzChart from '../../components/FrequenzChart.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import ProbabilityFormulaCard from '../../components/ProbabilityFormulaCard.astro';
+import PrizeClassExplainer from '../../components/PrizeClassExplainer.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('blog', (entry) =>
+    entry.id.startsWith('6aus49/') && !entry.id.endsWith('hub.md')
+  );
+  return pages.map(entry => {
+    const slug = entry.id.replace('6aus49/', '').replace('.md', '');
+    return { params: { slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const slug = Astro.params.slug;
+
+// Replace {year} token in title if present
+const resolvedTitle = data.title.replace('{year}', String(new Date().getFullYear()));
+const canonical = `https://lottostatistiken.de/6aus49/${slug}/`;
+
+const articleSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.h1,
+  description: data.description,
+  url: canonical,
+  datePublished: data.publishDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.publishDate).toISOString(),
+  author: { '@type': 'Organization', name: 'lottostatistiken.de' },
+  publisher: { '@type': 'Organization', name: 'lottostatistiken.de', url: 'https://lottostatistiken.de' },
+  inLanguage: 'de-DE',
+});
+---
+
+<ArticleLayout
+  title={resolvedTitle}
+  description={data.description}
+  {canonical}
+  h1={data.h1}
+  breadcrumbItems={[
+    { label: 'Startseite', href: '/' },
+    { label: '6aus49', href: '/6aus49/' },
+    { label: data.h1, href: '#' },
+  ]}
+  relatedLinks={data.relatedLinks}
+  schemaJson={articleSchema}
+>
+  <Content />
+
+  {slug === 'wahrscheinlichkeit' && (
+    <ProbabilityFormulaCard slot="data" />
+  )}
+
+  {slug === 'gewinnklassen' && (
+    <PrizeClassExplainer slot="data" />
+  )}
+
+  {data.useFrequenzData === '6aus49' && (
+    <div slot="data">
+      <FrequenzChart gameType="6aus49" title="Häufigste Zahlen – 6aus49" />
+      <FrequenzTabelle gameType="6aus49" />
+    </div>
+  )}
+
+  {data.faqs && data.faqs.length > 0 && (
+    <FAQSection slot="faq" faqs={data.faqs} />
+  )}
+</ArticleLayout>

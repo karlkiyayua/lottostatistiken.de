@@ -1,0 +1,58 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import RelatedLinksBox from '../components/RelatedLinksBox.astro';
+import DisclaimerNotice from '../components/DisclaimerNotice.astro';
+
+interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+interface RelatedLink {
+  url: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  h1: string;
+  breadcrumbItems: BreadcrumbItem[];
+  relatedLinks?: RelatedLink[];
+  schemaJson?: string;
+  showDisclaimer?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  h1,
+  breadcrumbItems,
+  relatedLinks,
+  schemaJson,
+  showDisclaimer = true,
+} = Astro.props;
+---
+
+<BaseLayout {title} {description} {canonical} {schemaJson}>
+  <div class="article-page">
+    <div class="container">
+      <Breadcrumb items={breadcrumbItems} />
+      <main>
+        <article class="prose">
+          <h1>{h1}</h1>
+          <slot />
+          <slot name="data" />
+          <slot name="faq" />
+        </article>
+        {relatedLinks && relatedLinks.length > 0 && (
+          <RelatedLinksBox links={relatedLinks} />
+        )}
+        {showDisclaimer && <DisclaimerNotice />}
+      </main>
+    </div>
+  </div>
+</BaseLayout>

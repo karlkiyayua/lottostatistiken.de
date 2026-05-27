@@ -1,0 +1,78 @@
+---
+const currentPath = Astro.url.pathname;
+
+function isActive(path: string): boolean {
+  if (path === '/') return currentPath === '/';
+  return currentPath.startsWith(path);
+}
+---
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="site-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="4" fill="#4F46E5"/>
+        <text x="14" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#F1F5F9">L</text>
+      </svg>
+      lottostatistiken.de
+    </a>
+
+    <button class="nav-toggle" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <ul class="nav-list">
+        <li class="nav-item has-dropdown">
+          <a href="/6aus49/" class:list={['nav-link', { 'is-active': isActive('/6aus49/') }]}>
+            6aus49
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="/6aus49/haeufigste-zahlen/" class:list={[{ 'is-active': currentPath.startsWith('/6aus49/haeufigste-zahlen/') }]}>Häufigste Zahlen</a></li>
+            <li><a href="/6aus49/seltene-zahlen/" class:list={[{ 'is-active': currentPath.startsWith('/6aus49/seltene-zahlen/') }]}>Seltene Zahlen</a></li>
+            <li><a href="/6aus49/wahrscheinlichkeit/" class:list={[{ 'is-active': currentPath.startsWith('/6aus49/wahrscheinlichkeit/') }]}>Wahrscheinlichkeit</a></li>
+            <li><a href="/6aus49/gewinnklassen/" class:list={[{ 'is-active': currentPath.startsWith('/6aus49/gewinnklassen/') }]}>Gewinnklassen</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <a href="/eurojackpot/" class:list={['nav-link', { 'is-active': isActive('/eurojackpot/') }]}>
+            Eurojackpot
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="/eurojackpot/haeufigste-zahlen/" class:list={[{ 'is-active': currentPath.startsWith('/eurojackpot/haeufigste-zahlen/') }]}>Häufigste Zahlen</a></li>
+            <li><a href="/eurojackpot/wahrscheinlichkeit/" class:list={[{ 'is-active': currentPath.startsWith('/eurojackpot/wahrscheinlichkeit/') }]}>Wahrscheinlichkeit</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <a href="/erklaerungen/wie-funktioniert-lotto/" class:list={['nav-link', { 'is-active': isActive('/erklaerungen/') }]}>
+            Erklärungen
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="/erklaerungen/wie-funktioniert-lotto/" class:list={[{ 'is-active': currentPath === '/erklaerungen/wie-funktioniert-lotto/' }]}>Wie funktioniert Lotto?</a></li>
+            <li><a href="/erklaerungen/spielsysteme/" class:list={[{ 'is-active': currentPath === '/erklaerungen/spielsysteme/' }]}>Spielsysteme</a></li>
+            <li><a href="/erklaerungen/tipps-mythen/" class:list={[{ 'is-active': currentPath === '/erklaerungen/tipps-mythen/' }]}>Tipps & Mythen</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="/tools/zufallsgenerator/" class:list={['nav-link', { 'is-active': isActive('/tools/') }]}>
+            Zufallsgenerator
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+const nav = document.querySelector<HTMLElement>('#main-nav');
+
+toggle?.addEventListener('click', () => {
+  const isOpen = nav?.classList.toggle('is-open');
+  toggle.setAttribute('aria-expanded', String(!!isOpen));
+  toggle.setAttribute('aria-label', isOpen ? 'Navigation schließen' : 'Navigation öffnen');
+});
+</script>
