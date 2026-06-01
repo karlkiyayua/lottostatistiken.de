@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Impressum – lottostatistiken.de';
+const description = 'Impressum und Anbieterkennzeichnung für lottostatistiken.de.';
+const canonical = 'https://lottostatistiken.de/impressum/';
+const ogImage = 'https://lottostatistiken.de/og/homepage.png';
+---
+
+<BaseLayout {title} {description} {canonical} {ogImage}>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Rechtliches</p>
+        <h1>Impressum</h1>
+        <p class="lead">Anbieterkennzeichnung für lottostatistiken.de.</p>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container article-container">
+        <h2>Angaben gemäß § 5 TMG</h2>
+        <p>
+          Holger Vollmer<br />
+          Neckarstrasse 4<br />
+          71691 Freiberg am Neckar<br />
+          Deutschland
+        </p>
+
+        <h2>Kontakt</h2>
+        <p>
+          Telefon: 07141 6422021<br />
+          E-Mail: <a href="mailto:info@lottostatistiken.de">info@lottostatistiken.de</a>
+        </p>
+
+        <h2>Verantwortlich für den Inhalt</h2>
+        <p>
+          Holger Vollmer<br />
+          Neckarstrasse 4<br />
+          71691 Freiberg am Neckar<br />
+          Deutschland
+        </p>
+
+        <h2>Hinweis zum Angebot</h2>
+        <p>
+          lottostatistiken.de ist ein redaktionelles Informationsangebot zu Lotto-Wahrscheinlichkeiten,
+          Spielsystemen und statistischen Grundlagen. Das Angebot ist werbefrei, enthält keine
+          Affiliate-Links und bietet keine Glücksspielvermittlung an.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
