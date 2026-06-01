@@ -80,3 +80,11 @@ Frequency JSON files are scaffolded but NOT populated — see TODO_DATA_REQUIRED
 - [ ] Frequency JSON (blocked — awaiting data source decision)
 - [ ] Chart SVGs (blocked — awaiting frequency data)
 - [ ] Footprint registry YAML
+
+## Gate 9 Exception
+
+Zero raster images by design.
+
+All visual assets are implemented as inline SVG infographic components.
+
+No PNG/JPG content is required for rendering the site.

@@ -4,8 +4,9 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS
+  # Force HTTPS on production host only
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} ^(www\.)?lottostatistiken\.de$ [NC]
   RewriteRule ^(.*)$ https://lottostatistiken.de/$1 [R=301,L]
 
   # Drop www

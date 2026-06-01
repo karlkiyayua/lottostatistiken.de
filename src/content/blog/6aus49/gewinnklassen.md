@@ -13,8 +13,6 @@ author: "Redaktion"
 relatedLinks:
   - url: /6aus49/wahrscheinlichkeit/
     label: Gewinnwahrscheinlichkeit im Detail
-  - url: /6aus49/haeufigste-zahlen/
-    label: Häufigste Lottozahlen
   - url: /erklaerungen/wie-funktioniert-lotto/
     label: Wie funktioniert Lotto?
 faqs:

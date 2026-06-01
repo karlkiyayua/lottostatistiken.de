@@ -13,8 +13,6 @@ author: "Redaktion"
 relatedLinks:
   - url: /6aus49/wahrscheinlichkeit/
     label: Lotto Gewinnwahrscheinlichkeit
-  - url: /6aus49/haeufigste-zahlen/
-    label: Häufigste Lottozahlen
   - url: /erklaerungen/tipps-mythen/
     label: Lotto-Mythen im Faktencheck
   - url: /tools/zufallsgenerator/

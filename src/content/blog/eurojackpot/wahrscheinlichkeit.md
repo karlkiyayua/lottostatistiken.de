@@ -13,8 +13,6 @@ author: "Redaktion"
 relatedLinks:
   - url: /6aus49/wahrscheinlichkeit/
     label: 6aus49 Gewinnwahrscheinlichkeit (Vergleich)
-  - url: /eurojackpot/haeufigste-zahlen/
-    label: Eurojackpot häufigste Zahlen
   - url: /erklaerungen/spielsysteme/
     label: Spielsysteme erklärt
   - url: /erklaerungen/wie-funktioniert-lotto/
